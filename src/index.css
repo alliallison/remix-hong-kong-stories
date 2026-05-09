@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Playfair+Display:ital,wght@0,400;0,900;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --color-accent: #FFD700;
+}
+
+:root {
+  --bg-sky: #B2D8E5;
+  --bg-harbour: #2A5B75;
+  --ink: #1A1A1A;
+  --paper: #F2F2F2;
+  --accent: #FFD700; /* Updated immersive space accent */
+}
+
+body {
+  @apply text-[#1A1A1A] antialiased h-[100dvh] w-full overscroll-none touch-none;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-gradient {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.45)), url('/assets-victoria-harbour-bg.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-color: var(--bg-sky);
+}
+
+.glass-light {
+  @apply backdrop-blur-md bg-white/20 border-b-2 border-black/10;
+}
+
+.brutal-btn {
+  @apply bg-[#F2F2F2] text-[#1A1A1A] border-4 border-[#1A1A1A] px-4 py-3 text-xs md:px-8 md:py-4 md:text-sm font-extrabold uppercase tracking-widest transition-none active:translate-x-1 active:translate-y-1 shrink-0;
+  box-shadow: 8px 8px 0px #1A1A1A;
+}
+
+.brutal-btn-active {
+  @apply active:shadow-[4px_4px_0px_#1A1A1A];
+}
+
+.brutal-btn-secondary {
+  @apply bg-[#1A1A1A] text-[#F2F2F2] border-[#F2F2F2] active:border-[#FFD700] active:shadow-[4px_4px_0px_#FFD700];
+  box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.2);
+}
+
+.year-marker .year {
+  @apply font-serif text-base md:text-2xl font-black mb-0.5 block leading-none;
+}
+
+.year-marker .era {
+  @apply text-[9px] md:text-[12px] uppercase tracking-normal md:tracking-widest opacity-80 font-sans font-bold whitespace-nowrap;
+  text-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.year-marker.active .era {
+  @apply opacity-100;
+}
+
+.year-marker.active .year {
+  @apply text-[#F4C430] text-xl md:text-4xl; /* Updated timeline active color */
+}
+
+.harbour-border {
+  @apply border-2 border-dashed border-white/30 rounded-lg;
+}
+
+@keyframes bobbing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes drifting {
+  from { left: -10%; }
+  to { left: 110%; }
+}
+
+.floating-boat {
+  @apply absolute pointer-events-auto cursor-pointer transition-transform duration-300;
+  animation: bobbing 3.5s ease-in-out infinite, drifting linear infinite;
+}
+
+.floating-boat:hover {
+  @apply z-30;
+  animation-play-state: paused;
+}
+
+/* Layer Specific Styles (Simplified) */
+.boat-far { width: 50px; }
+.boat-mid { width: 100px; }
+.boat-near { width: 160px; }
+
+.ripple {
+  @apply absolute rounded-full border border-white/40 pointer-events-none;
+  transform: translate(-50%, -50%);
+  animation: ripple-effect 1.5s ease-out forwards;
+}
+
+@keyframes ripple-effect {
+  from {
+    width: 0;
+    height: 0;
+    opacity: 0.6;
+    border-width: 4px;
+  }
+  to {
+    width: 250px;
+    height: 250px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.floating-boat img {
+  @apply w-full h-auto transition-all duration-300;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+}
+
+/* Updated boat hover effect to a warm yellow glow instead of red */
+.floating-boat:hover img {
+  filter: drop-shadow(0 0 15px rgba(244, 196, 48, 0.4)) drop-shadow(0 0 5px rgba(244, 196, 48, 0.2));
+}
+
+.immersive-bg {
+  background: radial-gradient(circle at center, #1a2533 0%, #0a0f1a 100%);
+}
+
+.story-text-container {
+  @apply max-w-2xl w-full mx-auto px-6 overflow-y-auto relative flex-1 min-h-0;
+  max-height: 50dvh;
+}
+
+@media (min-width: 768px) {
+  .story-text-container {
+    max-height: 65vh;
+  }
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 2px;
+  }
+}
+
+.story-text-container {
+  @apply custom-scrollbar;
+}
+
+.story-fade-indicator {
+  @apply absolute bottom-0 left-0 w-full h-20 pointer-events-none z-10;
+  background: linear-gradient(to top, #1A1A1A, transparent);
+}
+
+/* Custom themed scrollbar is now handled by @utility above */
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =========================================
+   IMMERSIVE SPACE TYPOGRAPHY CLASSES
+   ========================================= */
+.historical-sub {
+  color: var(--accent); /* Uses #FFD700 */
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.drop-cap-text::first-letter {
+  @apply text-accent float-left font-serif font-black;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  padding-top: 0.1rem;
+  padding-right: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .drop-cap-text::first-letter {
+    font-size: 4.5rem;
+  }
+}
